@@ -1,0 +1,4 @@
+customtkinter
+sqlcipher3-binary
+pyinstaller
+pytest
