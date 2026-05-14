@@ -14,7 +14,7 @@ from .entities import User
 # Configuração
 # ---------------------------------------------------------------------------
 
-_DB_KEY = os.environ.get("DB_KEY", "senha_dev_alterar_em_producao")
+_DB_KEY = os.environ.get("DB_KEY", "@Senh@_S3gur@_DeveLopm3nt")  # Chave de encriptação (deve ser forte e secreta)
 _DB_PATH = os.path.join(os.path.dirname(
     os.path.abspath(__file__)), "../usuarios.db")
 
