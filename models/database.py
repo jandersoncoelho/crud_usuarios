@@ -14,15 +14,20 @@ from .entities import User
 # Configuração
 # ---------------------------------------------------------------------------
 
-_DB_KEY = os.environ.get("DB_KEY", "@Senh@_S3gur@_DeveLopm3nt")  # Chave de encriptação (deve ser forte e secreta)
 _DB_PATH = os.path.join(os.path.dirname(
     os.path.abspath(__file__)), "../usuarios.db")
 
 
 def _conectar() -> sqlite.Connection:
     """Abre uma conexão encriptada e configura row_factory."""
+    db_key = os.environ.get("DB_KEY")
+    if not db_key:
+        raise RuntimeError(
+            "Variável de ambiente DB_KEY não definida. "
+            "Defina uma chave forte antes de iniciar a aplicação."
+        )
     conn = sqlite.connect(os.path.normpath(_DB_PATH))
-    conn.execute(f"PRAGMA key='{_DB_KEY}'")   # deve ser a 1ª instrução
+    conn.execute(f"PRAGMA key='{db_key.replace("'", "''")}'")
     conn.execute("PRAGMA foreign_keys = ON")
     conn.row_factory = sqlite.Row
     return conn
